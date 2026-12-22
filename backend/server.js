@@ -1,5 +1,6 @@
 import "dotenv/config";
 import express from "express";
+import profileRoutes from "./routes/profileRoutes.js";
 import cors from "cors";
 import connectDB from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
@@ -15,6 +16,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/tasks", taskRoutes);
 app.use("/api/modules", moduleRoutes);
 app.use("/api/ai", aiRoutes);
+app.use("/api/profile", profileRoutes);
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
