@@ -45,9 +45,14 @@ export default function AIPlanner() {
           <h6>Intelligent Life Planning Tools</h6>
           <div className="tabs mb-3">{tabs.map((t) => <button key={t} className={t === tab ? "on" : ""} onClick={() => { setTab(t); setReply(""); }}>{t}</button>)}</div>
           <textarea className="form-control mb-2" rows="3" placeholder="Goal: what do you want to achieve?" value={goal} onChange={(e) => setGoal(e.target.value)} />
-          <div className="filters">
-            {tab === tabs[0] && <label>Available hours <input type="number" className="form-control" value={hours} onChange={(e) => setHours(e.target.value)} /></label>}
-            <button className="btn btn-main" disabled={busy || !goal.trim()} onClick={generate}>{busy ? "Please wait..." : "Generate"}</button>
+          <div className="ai-bar">
+            {tab === tabs[0] ? (
+              <div className="input-group w-auto">
+                <span className="input-group-text"><i className="bi bi-clock me-1" />Hours per week</span>
+                <input type="number" min="1" max="100" className="form-control" style={{ maxWidth: 90 }} value={hours} onChange={(e) => setHours(e.target.value)} />
+              </div>
+            ) : <span />}
+            <button className="btn btn-main px-4" disabled={busy || !goal.trim()} onClick={generate}><i className="bi bi-stars me-1" />{busy ? "Please wait..." : "Generate Plan"}</button>
           </div>
           {tab === tabs[0] ? (
             <>
