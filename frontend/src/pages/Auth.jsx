@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, Navigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import useAuth from "../hooks/useAuth";
 
 export default function Auth({ signup }) {
@@ -8,6 +8,12 @@ export default function Auth({ signup }) {
   const [show, setShow] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const navigate = useNavigate();
+  const msg = useLocation().state?.msg;
+  const navigate = useNavigate();
+  const msg = useLocation().state?.msg;
+  const navigate = useNavigate();
+  const msg = useLocation().state?.msg;
   if (user) return <Navigate to="/" replace />;
 
   const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
@@ -17,6 +23,9 @@ export default function Auth({ signup }) {
     setError("");
     try {
       await (signup ? register : login)(form);
+      if (signup) navigate("/login", { state: { msg: "Account created. Please sign in." } });
+      if (signup) navigate("/login", { state: { msg: "Account created. Please sign in." } });
+      if (signup) navigate("/login", { state: { msg: "Account created. Please sign in." } });
     } catch (err) {
       setError(err.response?.data?.message || "Could not connect to the server");
       setBusy(false);
@@ -38,6 +47,9 @@ export default function Auth({ signup }) {
         <form className="box" onSubmit={submit}>
           <h3>{signup ? "Create your account" : "Welcome Back to LifeSync 👋"}</h3>
           <p className="muted">Sign in to your dashboard, daily tasks and life progress.</p>
+          {msg && <div className="alert alert-success">{msg}</div>}
+          {msg && <div className="alert alert-success">{msg}</div>}
+          {msg && <div className="alert alert-success">{msg}</div>}
           {error && <div className="alert alert-danger">{error}</div>}
           {signup && <label>Full Name<input className="form-control" name="name" value={form.name} onChange={change} required /></label>}
           <label>Email Address<input className="form-control" type="email" name="email" value={form.email} onChange={change} required /></label>
