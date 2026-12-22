@@ -1,12 +1,16 @@
-const mongoose=require('mongoose');
 
-function connectDB(){
-    mongoose.connect(process.env.MONGO_URL)
-    .then(()=>{
-        console.log('Database connected successfully :)');
+import mongoose from "mongoose";
+
+function connectDB() {
+  return mongoose
+    .connect(process.env.MONGO_URI)
+    .then(() => {
+      console.log("Database connected successfully :)");
     })
-    .catch((err)=>{
-        console.error('Error connecting to database:', err);
+    .catch((err) => {
+      console.error("Error connecting to database:", err);
+      throw err;
     });
 }
-module.exports=connectDB;
+
+export default connectDB;
