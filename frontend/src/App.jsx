@@ -5,6 +5,11 @@ import Layout from "./components/Layout";
 import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
 import Personal from "./pages/Personal";
+import Module from "./pages/Module";
+import AIPlanner from "./pages/AIPlanner";
+import Settings from "./pages/Settings";
+import Settings from "./pages/Settings";
+import Settings from "./pages/Settings";
 
 export default function App() {
   return (
@@ -14,7 +19,13 @@ export default function App() {
       <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
         <Route path="/" element={<Dashboard />} />
         <Route path="/personal" element={<Personal />} />
-        <Route path="/soon" element={<p>This module is coming in the next step.</p>} />
+        {["academic", "career", "health", "religious", "goals"].map((m) => (
+          <Route key={m} path={`/${m}`} element={<Module key={m} name={m} />} />
+        ))}
+        <Route path="/ai" element={<AIPlanner />} />
+        <Route path="/settings" element={<Settings />} />
+        <Route path="/settings" element={<Settings />} />
+        <Route path="/settings" element={<Settings />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
