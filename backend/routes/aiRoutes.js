@@ -37,4 +37,10 @@ router.post("/insights", async (req, res) => {
     res.json({ text: await ask(`Using only this task data, give short plain-text advice: what is going well, what needs attention, next steps. Do not invent progress. Data: ${stats}`) });
   } catch (e) { fail(res, e); }
 });
+router.post("/chat", async (req, res) => {
+  const { message } = req.body ?? {};
+  if (typeof message !== "string" || !message.trim()) return res.status(400).json({ message: "Enter a message" });
+  try { res.json({ text: await ask("You are a life planning assistant. Reply briefly in plain English. " + message.slice(0, 1000)) }); }
+  catch (e) { fail(res, e); }
+});
 export default router;
