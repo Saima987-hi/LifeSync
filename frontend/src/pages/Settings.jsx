@@ -25,7 +25,7 @@ export default function Settings() {
   const fail = (e) => setMsg(e.response?.data?.message || "Could not connect to the server");
   useEffect(() => { api.get("/profile").then((r) => { setInfo(r.data); setForm(r.data.user); }).catch(fail); }, []);
   const save = () => api.put("/profile", form).then(() => setMsg("Changes saved ✅")).catch(fail);
-  const toggle = (path) => { const list = hidden.includes(path) ? hidden.filter((p) => p !== path) : [...hidden, path]; localStorage.setItem(`hidden-${user.id}`, JSON.stringify(list)); setHidden(list); };
+  const toggle = (path) => { const list = hidden.includes(path) ? hidden.filter((p) => p !== path) : [...hidden, path]; localStorage.setItem(`hidden-${user.id}`, JSON.stringify(list)); setHidden(list); window.dispatchEvent(new Event("modules-changed")); };
   const upload = (e) => {
     const file = e.target.files[0];
     if (!file) return;
