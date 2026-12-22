@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useItems, Head, Stat, fmt } from "../components/items";
+import StudyTimer from "../components/StudyTimer";
 
 const fields = {
   Semester: ["gpa", "target", "progress", "hours"], Subject: ["subject", "credits", "attendance", "grade"],
@@ -63,11 +64,11 @@ export default function Academic() {
           </div>
           <h6><i className="bi bi-file-earmark-text" />Upcoming Assignments & Exams</h6>
           <div className="table-responsive">
-            <table className="table align-middle small">
+            <table className="table align-middle small academic">
               <thead><tr><th>Assignment</th><th>Subject</th><th>Due</th><th>Priority</th><th>Status</th><th /></tr></thead>
               <tbody>
                 {work.map((w) => (
-                  <tr key={w._id}><td>{w.title}</td><td><span className="tag">{w.subject}</span></td><td>{fmt(w.due)}</td><td><span className={`tag ${w.priority}`}>{w.priority}</span></td><td><span className={`tag ${w.status === "Completed" ? "Low" : ""}`}>{w.status || "Pending"}</span></td>
+                  <tr key={w._id}><td>{w.title}</td><td><span className="tag">{w.subject}</span></td><td>{fmt(w.due)}</td><td><span className={`tag ${w.priority}`}>{w.priority || "-"}</span></td><td><span className={`tag ${w.status === "Completed" ? "Low" : ""}`}>{w.status || "Pending"}</span></td>
                     <td className="text-end">{w.status !== "Completed" && <button className="btn btn-sm btn-outline-secondary" onClick={() => update(w._id, { status: "Completed" })}>Submit</button>}{actions(w)}</td></tr>
                 ))}
               </tbody>
@@ -76,15 +77,7 @@ export default function Academic() {
           {["Assignment", "Quiz", "Exam"].map((t) => <button key={t} className="btn btn-sm btn-outline-secondary me-2" onClick={() => open(t)}>+ {t}</button>)}
         </div>
         <div>
-          <div className="box mb-3 text-center">
-            <h6 className="text-start"><i className="bi bi-stopwatch" />Study Session Timer & Tracker</h6>
-            <h2 className="fw-bold">{clock}</h2>
-            <input className="form-control form-control-sm mb-2" placeholder="What are you studying?" value={topic} onChange={(e) => setTopic(e.target.value)} />
-            <button className="btn btn-sm btn-outline-secondary me-1" onClick={() => setRunning(!running)}>{running ? "Pause" : "Start"}</button>
-            <button className="btn btn-sm btn-outline-danger me-1" onClick={end}>End Session</button>
-            <button className="btn btn-sm btn-outline-secondary" onClick={() => open("Session", { due: new Date().toISOString() })}>+ Log Hours</button>
-            <p className="small muted mt-2 mb-0">Target today: {semester?.hours ?? 3}h ({week[6].hours.toFixed(1)}h completed)</p>
-          </div>
+          <StudyTimer create={create} target={semester?.hours ?? 3} done={week[6].hours} />
           <div className="box mb-3">
             <h6><i className="bi bi-file-text" />Quick Study Notes & Resources</h6>
             {of("Note").map((n) => <div className="row-line" key={n._id}><span className="grow">{n.title}<br /><small className="muted">{n.note}</small></span>{actions(n)}</div>)}
