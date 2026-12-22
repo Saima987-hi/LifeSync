@@ -19,7 +19,7 @@ export default function Personal() {
     try { await action(); await load(); return true; }
     catch (e) { setError(e.response?.data?.message || "Server error"); return false; }
   };
-  useEffect(() => { load().catch(() => setError("Data load nahi hua")); }, []);
+  useEffect(() => { load().catch(() => setError("Could not load data")); }, []);
 
   const save = async (e) => {
     e.preventDefault();
@@ -68,7 +68,7 @@ export default function Personal() {
             <button className="btn btn-main">{editId ? "Save" : "Add"}</button>
             {editId && <button type="button" className="btn btn-light" onClick={() => { setEditId(null); setForm(empty); }}>Cancel</button>}
           </form>
-          {shown.length === 0 && <p className="muted">Koi task nahi mila.</p>}
+          {shown.length === 0 && <p className="muted">No tasks found.</p>}
           {groups.map(([name, list]) => list.length > 0 && (
             <div key={name}>
               <h6 className="mt-3">{name} ({list.length})</h6>
@@ -79,7 +79,7 @@ export default function Personal() {
                   <span className="tag">{t.category}</span><span className={`tag ${t.priority}`}>{t.priority}</span>
                   {t.due && <small>{new Date(t.due).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}</small>}
                   <button className="btn btn-sm" onClick={() => { setEditId(t._id); setForm({ title: t.title, category: t.category, priority: t.priority, due: toInput(t.due) }); }}>Edit</button>
-                  <button className="btn btn-sm text-danger" onClick={() => window.confirm("Delete karna hai?") && run(() => api.delete(`/tasks/${t._id}`))}>Delete</button>
+                  <button className="btn btn-sm text-danger" onClick={() => window.confirm("Delete this task?") && run(() => api.delete(`/tasks/${t._id}`))}>Delete</button>
                 </div>
               ))}
             </div>
