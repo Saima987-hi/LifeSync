@@ -48,7 +48,7 @@ export default function Personal() {
     e.preventDefault();
     const { _id, ...rest } = form;
     const data = { ...rest, due: rest.due ? new Date(rest.due).toISOString() : null };
-    if (await run(() => (_id ? api.put(`/tasks/${_id}`, data) : api.post("/tasks", data)))) { setForm(null); if (!_id) navigate("/"); }
+    if (await run(() => (_id ? api.put(`/tasks/${_id}`, data) : api.post("/tasks", data)))) { setForm(null); }
   };
   const saveExtra = async (e) => {
     e.preventDefault();
