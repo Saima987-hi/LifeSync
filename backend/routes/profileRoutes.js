@@ -21,4 +21,8 @@ router.put("/password", async (req, res) => {
   await user.save();
   res.json({ message: "Password changed" });
 });
+router.put("/prefs", async (req, res) => {
+  await User.findByIdAndUpdate(req.userId, { prefs: req.body });
+  res.json({ message: "Saved" });
+});
 export default router;
