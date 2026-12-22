@@ -1,6 +1,6 @@
 import Task from "../models/Task.js";
 
-// sirf allowed fields lo, taake koi "user" change na kar sake
+// allow only safe fields so "user" cannot be changed
 const pick = (body = {}) => {
   const data = {};
   for (const key of ["title", "category", "priority", "due", "done"])
@@ -18,12 +18,12 @@ export const createTask = async (req, res) =>
 export const updateTask = async (req, res) => {
   const task = await Task.findOneAndUpdate({ _id: req.params.id, user: req.userId },
     pick(req.body), { returnDocument: "after", runValidators: true });
-  if (!task) return res.status(404).json({ message: "Task nahi mila" });
+  if (!task) return res.status(404).json({ message: "Task not found" });
   res.json(task);
 };
 
 export const deleteTask = async (req, res) => {
   const task = await Task.findOneAndDelete({ _id: req.params.id, user: req.userId });
-  if (!task) return res.status(404).json({ message: "Task nahi mila" });
+  if (!task) return res.status(404).json({ message: "Task not found" });
   res.json({ message: "Deleted" });
 };
