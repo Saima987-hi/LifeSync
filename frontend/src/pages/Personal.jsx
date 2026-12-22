@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 
 const empty = { title: "", category: "Personal", priority: "Medium", due: "" };
@@ -11,8 +9,6 @@ const toInput = (d) => (d ? new Date(new Date(d) - new Date(d).getTimezoneOffset
 
 export default function Personal() {
   const [tasks, setTasks] = useState([]);
-  const navigate = useNavigate();
-  const navigate = useNavigate();
   const navigate = useNavigate();
   const [form, setForm] = useState(empty);
   const [editId, setEditId] = useState(null);
