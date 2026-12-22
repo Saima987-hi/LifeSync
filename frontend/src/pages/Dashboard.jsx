@@ -39,7 +39,8 @@ export default function Dashboard() {
   const series = [["#6366f1", count(() => true), "Total"], ["#ef7d8b", count((t) => !t.done), "Pending"], ["#2fbf93", count((t) => t.done), "Done"]];
   const max = Math.max(1, ...series[0][1]);
   const latest = (list) => [...list].sort((a, b) => String(b.date || b.createdAt).localeCompare(String(a.date || a.createdAt)))[0] || {};
-  const h = latest(health), r = latest(religious);
+  const todayLog = (list) => list.find((x) => x.type === "Day" && day(x.date) === ago(0)) || {};
+  const h = todayLog(health), r = todayLog(religious);
   const first = 34 - (6 - new Date().getDay());
   const toggle = (t) => api.put(`/tasks/${t._id}`, { done: !t.done }).then(load).catch(() => setTip("Could not update the task."));
   const askAI = () => { setTip("Thinking..."); api.post("/ai/insights").then((x) => setTip(x.data.text)).catch((e) => setTip(e.response?.data?.message || "AI is unavailable.")); };
