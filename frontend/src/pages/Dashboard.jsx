@@ -51,7 +51,7 @@ export default function Dashboard() {
       <div className="two mb-3">
         <div className="box">
           <h6>Pending Tasks</h6>
-          {!today.length && <p className="muted">Aaj koi task nahi.</p>}
+          {!today.length && <p className="muted">No task for today.</p>}
           {today.map((t) => <div className="row-line" key={t._id}><span className="grow">{t.done ? "✅" : "⚪"} {t.title}</span><span className={`tag ${t.priority}`}>{t.priority}</span></div>)}
           <h6 className="mt-4">Health & Religious Sync</h6>
           <div className="cards mb-0">
@@ -65,7 +65,7 @@ export default function Dashboard() {
           {yearGoals.length ? (
             <Bar data={{ labels: cats, datasets: [{ label: "Progress %", backgroundColor: "#6366f1", data: cats.map((c) => avg(yearGoals.filter((g) => g.category === c), (g) => g.progress || 0)) }] }}
               options={{ scales: { y: { min: 0, max: 100 } } }} />
-          ) : <p className="muted">Goals add karo to chart yahan aayega.</p>}
+          ) : <p className="muted">Add goals to display the chart here.</p>}
           {yearGoals.filter((g) => (g.progress || 0) < 100).slice(0, 5).map((g) => (
             <div className="mt-2" key={g._id}><div className="d-flex justify-content-between"><span>{g.title} ({g.period})</span><b>{g.progress || 0}%</b></div><div className="bar"><i style={{ width: `${g.progress || 0}%` }} /></div></div>
           ))}
