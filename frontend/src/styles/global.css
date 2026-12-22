@@ -40,3 +40,14 @@ main { padding: 24px; }
   .shell { flex-direction: column; }
   .sidebar { width: 100%; flex-direction: row; flex-wrap: wrap; }
 }
+
+/* theme */
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; }
+header input { max-width: 320px; }
+.avatar { width: 34px; height: 34px; object-fit: cover; }
+.menu { position: absolute; right: 0; top: 44px; width: 220px; z-index: 5; }
+[data-bs-theme="dark"] body { background: #11142a; color: #e8e9f5; }
+[data-bs-theme="dark"] :is(.box, header, .side, .ring span) { background: #1b1f3b; border-color: #333861; color: #e8e9f5; }
+[data-bs-theme="dark"] .hero { background: #171b35; }
+[data-bs-theme="dark"] .muted { color: #a5a9c6; }
+[data-bs-theme="dark"] .tag { color: #1b1f3b; }
