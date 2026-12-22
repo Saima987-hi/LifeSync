@@ -1,4 +1,7 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 
 const empty = { title: "", category: "Personal", priority: "Medium", due: "" };
@@ -8,6 +11,9 @@ const toInput = (d) => (d ? new Date(new Date(d) - new Date(d).getTimezoneOffset
 
 export default function Personal() {
   const [tasks, setTasks] = useState([]);
+  const navigate = useNavigate();
+  const navigate = useNavigate();
+  const navigate = useNavigate();
   const [form, setForm] = useState(empty);
   const [editId, setEditId] = useState(null);
   const [filter, setFilter] = useState({ search: "", category: "", priority: "", status: "", today: false });
@@ -25,7 +31,7 @@ export default function Personal() {
     e.preventDefault();
     const data = { ...form, due: form.due ? new Date(form.due).toISOString() : null };
     const ok = await run(() => (editId ? api.put(`/tasks/${editId}`, data) : api.post("/tasks", data)));
-    if (ok) { setForm(empty); setEditId(null); }
+    if (ok) { if (!editId) return navigate("/"); setForm(empty); setEditId(null); }
   };
   const shown = tasks.filter((t) =>
     t.title.toLowerCase().includes(filter.search.toLowerCase()) &&
