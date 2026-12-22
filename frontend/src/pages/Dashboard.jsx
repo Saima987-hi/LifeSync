@@ -8,7 +8,7 @@ export default function Dashboard() {
   const [tasks, setTasks] = useState(null);
   const [error, setError] = useState("");
   useEffect(() => {
-    api.get("/tasks").then((r) => setTasks(r.data)).catch(() => setError("Data load nahi hua"));
+    api.get("/tasks").then((r) => setTasks(r.data)).catch(() => setError("Could not load data"));
   }, []);
   if (error) return <div className="alert alert-danger">{error}</div>;
   if (!tasks) return <p>Loading...</p>;
@@ -35,7 +35,7 @@ export default function Dashboard() {
       <div className="two">
         <div className="box">
           <h6>Today's Schedule & Tasks</h6>
-          {today.length === 0 && <p className="muted">Aaj koi task nahi. Quick Add se banao.</p>}
+          {today.length === 0 && <p className="muted">No tasks for today. Use Quick Add to create one.</p>}
           {today.map((t) => (
             <div className="row-line" key={t._id}>
               <span>{new Date(t.due).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
