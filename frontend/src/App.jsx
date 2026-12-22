@@ -6,6 +6,8 @@ import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
 import Personal from "./pages/Personal";
 import Module from "./pages/Module";
+import Academic from "./pages/Academic";
+import Career from "./pages/Career";
 import AIPlanner from "./pages/AIPlanner";
 import Settings from "./pages/Settings";
 
@@ -20,6 +22,8 @@ export default function App() {
         {["academic", "career", "health", "religious", "goals"].map((m) => (
           <Route key={m} path={`/${m}`} element={<Module key={m} name={m} />} />
         ))}
+        <Route path="/academic" element={<Academic />} />
+        <Route path="/career" element={<Career />} />
         <Route path="/ai" element={<AIPlanner />} />
         <Route path="/settings" element={<Settings />} />
       </Route>

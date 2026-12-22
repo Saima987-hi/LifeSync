@@ -39,6 +39,7 @@ export default function Layout() {
             <button className="btn" onClick={() => setTheme(theme === "light" ? "dark" : "light")} aria-label="Toggle theme">
               <i className={`bi bi-${theme === "light" ? "moon" : "sun"}`} />
             </button>
+            <button className="btn" title="Notifications coming soon" disabled><i className="bi bi-bell" /></button>
             <button className="btn p-0" onClick={() => setOpen(!open)}>{avatar} <i className="bi bi-chevron-down" /></button>
             {open && (
               <div className="box menu">

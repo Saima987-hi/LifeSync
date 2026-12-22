@@ -1,0 +1,7 @@
+.hero .preview { max-width: 380px; margin-top: 40px; box-shadow: 0 20px 50px #6366f133; }
+.hero .foot { margin-top: 12vh; display: inline-block; padding: 8px 14px; }
+.side form .btn-main { padding: 10px; }
+.stat h3 { font-weight: 700; margin: 6px 0; }
+.three { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
+.mini { flex: 1; text-align: center; border-radius: 10px; padding: 12px 4px; background: #eef0ff; color: #1b1f3b; }
+.mini i { font-size: 26px; color: #6366f1; display: block; }
