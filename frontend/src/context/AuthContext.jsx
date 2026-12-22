@@ -5,26 +5,26 @@ export const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(() => Boolean(localStorage.getItem("token")));
+  const [loading, setLoading] = useState(() => Boolean(sessionStorage.getItem("token")));
 
   useEffect(() => {
-    if (!localStorage.getItem("token")) return;
+    if (!sessionStorage.getItem("token")) return;
     getMe()
       .then((data) => setUser(data.user))
       .catch((error) => {
-        if (error.response?.status === 401) localStorage.removeItem("token");
+        if (error.response?.status === 401) sessionStorage.removeItem("token");
       })
       .finally(() => setLoading(false));
   }, []);
 
   const saveSession = (data) => {
-    localStorage.setItem("token", data.token);
+    sessionStorage.setItem("token", data.token);
     setUser(data.user);
   };
   const login = async (form) => saveSession(await loginUser(form));
-  const register = async (form) => saveSession(await registerUser(form));
+  const register = (form) => registerUser(form);
   const logout = () => {
-    localStorage.removeItem("token");
+    sessionStorage.removeItem("token");
     setUser(null);
   };
 
