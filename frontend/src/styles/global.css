@@ -51,3 +51,4 @@ header input { max-width: 320px; }
 [data-bs-theme="dark"] .hero { background: #171b35; }
 [data-bs-theme="dark"] .muted { color: #a5a9c6; }
 [data-bs-theme="dark"] .tag { color: #1b1f3b; }
+.form-check-input:checked { background-color: #6366f1; border-color: #6366f1; }
