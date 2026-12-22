@@ -7,8 +7,8 @@ import errorHandler from "./middleware/errorMiddleware.js";
 
 const app = express();
 
-app.use(cors({ origin: "http://localhost:5173" })); // React ka address
-app.use(express.json()); // JSON data parhne ke liye
+app.use(cors({ origin: "http://localhost:5173" })); 
+app.use(express.json()); 
 
 app.get("/api/health", (req, res) => {
   res.json({ message: "LifeSync API is running" });
