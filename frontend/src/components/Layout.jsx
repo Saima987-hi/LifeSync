@@ -29,7 +29,7 @@ export default function Layout() {
     <div className="shell">
       <nav className="sidebar">
         <h4><i className="bi bi-arrow-repeat" /> LifeSync</h4>
-        {links.map(([to, icon, text]) => <NavLink key={to} to={to} end><i className={`bi bi-${icon}`} /> {text}</NavLink>)}
+        {links.filter(([to]) => !JSON.parse(localStorage.getItem(`hidden-${user.id}`) || "[]").includes(to)).map(([to, icon, text]) => <NavLink key={to} to={to} end><i className={`bi bi-${icon}`} /> {text}</NavLink>)}
         <button onClick={logout}><i className="bi bi-box-arrow-right" /> Logout</button>
       </nav>
       <div className="content">
