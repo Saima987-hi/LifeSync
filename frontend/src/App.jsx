@@ -6,6 +6,9 @@ import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
 import Personal from "./pages/Personal";
 import Module from "./pages/Module";
+import Goals from "./pages/Goals";
+import Health from "./pages/Health";
+import Religious from "./pages/Religious";
 import Academic from "./pages/Academic";
 import Career from "./pages/Career";
 import AIPlanner from "./pages/AIPlanner";
@@ -19,11 +22,14 @@ export default function App() {
       <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
         <Route path="/" element={<Dashboard />} />
         <Route path="/personal" element={<Personal />} />
-        {["academic", "career", "health", "religious", "goals"].map((m) => (
+        {["_none"].map((m) => (
           <Route key={m} path={`/${m}`} element={<Module key={m} name={m} />} />
         ))}
         <Route path="/academic" element={<Academic />} />
         <Route path="/career" element={<Career />} />
+        <Route path="/health" element={<Health />} />
+        <Route path="/religious" element={<Religious />} />
+        <Route path="/goals" element={<Goals />} />
         <Route path="/ai" element={<AIPlanner />} />
         <Route path="/settings" element={<Settings />} />
       </Route>
