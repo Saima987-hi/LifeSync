@@ -18,7 +18,7 @@ export default function Auth({ signup }) {
     try {
       await (signup ? register : login)(form);
     } catch (err) {
-      setError(err.response?.data?.message || "Server se connect nahi ho saka");
+      setError(err.response?.data?.message || "Could not connect to the server");
       setBusy(false);
     }
   };
