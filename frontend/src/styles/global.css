@@ -52,3 +52,15 @@ header input { max-width: 320px; }
 [data-bs-theme="dark"] .muted { color: #a5a9c6; }
 [data-bs-theme="dark"] .tag { color: #1b1f3b; }
 .form-check-input:checked { background-color: #6366f1; border-color: #6366f1; }
+/* fix2 */
+.profile-card { width: 240px; box-shadow: 0 12px 30px #1b1f3b33; }
+.academic th { color: #6b7088; font-weight: 600; background: #6366f112; }
+.academic th, .academic td { white-space: nowrap; padding: 10px 8px; }
+.academic td:first-child { white-space: normal; min-width: 190px; font-weight: 600; }
+.academic td .btn-outline-secondary { margin-right: 6px; }
+.timer { width: 170px; height: 170px; border-radius: 50%; margin: 0 auto 12px; display: grid; place-items: center; }
+.timer div { width: 146px; height: 146px; border-radius: 50%; background: #fff; display: flex; flex-direction: column; justify-content: center; }
+.timer b { font-size: 28px; font-variant-numeric: tabular-nums; }
+[data-bs-theme="dark"] .timer div { background: #1b1f3b; }
+.ai-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; background: #6366f112; border-radius: 10px; padding: 10px; margin-bottom: 14px; }
+.form-check-input:checked { background-color: #6366f1; border-color: #6366f1; }
