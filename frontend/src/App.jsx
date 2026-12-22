@@ -14,7 +14,7 @@ export default function App() {
       <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
         <Route path="/" element={<Dashboard />} />
         <Route path="/personal" element={<Personal />} />
-        <Route path="/soon" element={<p>Ye module agle step mein banega.</p>} />
+        <Route path="/soon" element={<p>This module is coming in the next step.</p>} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
