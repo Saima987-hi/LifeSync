@@ -1,11 +1,21 @@
 import { Navigate, Route, Routes } from "react-router-dom";
+import "bootstrap-icons/font/bootstrap-icons.css";
 import ProtectedRoute from "./components/ProtectedRoute";
+import Layout from "./components/Layout";
+import Auth from "./pages/Auth";
+import Dashboard from "./pages/Dashboard";
+import Personal from "./pages/Personal";
 
 export default function App() {
   return (
     <Routes>
-      <Route path="/login" element={<h2 className="p-4">Login page</h2>} />
-      <Route path="/" element={<ProtectedRoute><h2 className="p-4">Dashboard</h2></ProtectedRoute>} />
+      <Route path="/login" element={<Auth key="in" />} />
+      <Route path="/register" element={<Auth key="up" signup />} />
+      <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
+        <Route path="/" element={<Dashboard />} />
+        <Route path="/personal" element={<Personal />} />
+        <Route path="/soon" element={<p>Ye module agle step mein banega.</p>} />
+      </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
