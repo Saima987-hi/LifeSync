@@ -9,7 +9,7 @@ router.param("module", (req, res, next, name) => {
   req.Model = models[name];
   next();
 });
-const clean = ({ user, _id, ...data } = {}) => data; // user badalne ki ijazat nahi
+const clean = ({ user, _id, ...data } = {}) => data; 
 const found = (res, doc) => (doc ? res.json(doc) : res.status(404).json({ message: "Record not found" }));
 
 router.route("/:module")
